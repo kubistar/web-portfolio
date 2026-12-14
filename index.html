@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>유승미 | Backend · Cloud Engineer</title>
+<title>유승미 | Backend · DevOps Engineer</title>
 <meta name="description" content="장애를 재현하고 수치로 개선을 확인하는 백엔드·클라우드 엔지니어 유승미의 포트폴리오">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -148,11 +148,11 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Backend · Cloud Engineer · 유승미</div>
+    <div class="eyebrow">Backend · DevOps Engineer · 유승미</div>
     <h1>장애를 직접 재현하고,<br>수치로 확인하는 엔지니어</h1>
     <p class="lead">
       애플리케이션 코드와 그 코드가 올라가는 인프라를 함께 봅니다.
-      AWS EKS와 VM 기반 Kubernetes에 같은 서비스를 배포하는 하이브리드 환경에서 CI/CD·GitOps 파이프라인을 구축했고,
+      AWS EKS와 온프렘 Kubernetes를 함께 운영하는 4인 팀 프로젝트에서 클릭 수집·집계 파이프라인, 통계·알림 API, Argo Rollouts 카나리 배포를 맡았고,
       부하 테스트와 장애 재현으로 캐시·DB·파드 리소스 병목을 좁혀 수치로 개선을 확인해 왔습니다.
       Spring Batch 기반 정산·통계 시스템을 만든 경험이 있어 대용량 집계와 배치 처리에도 강점이 있습니다.
     </p>
@@ -197,12 +197,12 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       <dl class="meta">
         <dt>기간</dt><dd>2026.08 (EKS) · 2026.10 ~ 2026.11 (하이브리드 확장)</dd>
         <dt>인원</dt><dd>4인 · 멋쟁이사자처럼 DevOps 7기</dd>
-        <dt>담당</dt><dd>통계 API, 클릭 분석 파이프라인, CI/CD → 백엔드 마일스톤, 온프렘 분석 파이프라인·배포</dd>
+        <dt>담당</dt><dd>클릭 수집·집계 파이프라인, 통계·알림 API, 카나리 배포 (Backend · Data)</dd>
         <dt>기술</dt><dd class="tags">
           <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">Redis</span>
           <span class="tag">AWS EKS</span><span class="tag">Firehose</span><span class="tag">S3</span><span class="tag">Athena</span><span class="tag">CloudFront</span>
           <span class="tag">Kubernetes(VM)</span><span class="tag">Fluent Bit</span><span class="tag">SeaweedFS</span><span class="tag">DuckDB</span>
-          <span class="tag">Kustomize</span><span class="tag">ArgoCD</span><span class="tag">GitHub Actions</span><span class="tag">k6</span>
+          <span class="tag">Kustomize</span><span class="tag">Argo CD</span><span class="tag">Argo Rollouts</span><span class="tag">GitHub Actions</span><span class="tag">k6</span>
         </dd>
         <dt>GitHub</dt><dd><a href="https://github.com/Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03" target="_blank" rel="noopener">Team-likelion-3rd-Project/likelion-devops-7th-3rd-team03 ↗</a></dd>
       </dl>
@@ -236,7 +236,7 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       <h4>문제 해결</h4>
 
       <details class="case" open>
-        <summary><span class="t"><span class="phase">하이브리드</span>캐시 조회 오류가 같은 링크 조회를 DB로 몰리게 함</span><span class="r">p99 2.9s → 46ms</span></summary>
+        <summary><span class="t"><span class="phase">하이브리드</span> 캐시 조회 오류가 같은 링크 조회를 DB로 몰리게 함</span><span class="r">p99 2.9s → 46ms</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>초당 400건 부하에서 캐시 조회 오류 2,248회, DB 커넥션 대기 최대 163개, p99 응답 시간 2.9초</dd>
           <dt>원인</dt><dd>CPU 제한(throttling)에 걸린 파드에서 Redis 타임아웃이 발생하고, 캐시를 놓친 같은 링크 조회가 동시에 DB로 몰림</dd>
@@ -246,7 +246,7 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">하이브리드</span>Redis가 멈추면 리다이렉트가 최대 19초 지연</span><span class="r">19s → ~1s</span></summary>
+        <summary><span class="t"><span class="phase">하이브리드</span> Redis가 멈추면 리다이렉트가 최대 19초 지연</span><span class="r">19s → ~1s</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>Redis 중단 시 리다이렉트 응답이 최대 19초까지 지연. 캐시 실패 시 DB로 우회하는 경로가 있는데도 동작하지 않음</dd>
           <dt>원인</dt><dd>Redis 장애를 직접 재현해 확인한 결과, 클라이언트 기본 명령 타임아웃(60초)이 길어 DB 우회 경로로 넘어가지 못하고 있었음</dd>
@@ -256,17 +256,26 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">하이브리드</span>트래픽 급증 시 클릭 이벤트 30.8% 유실</span><span class="r">유실 69,901건 → 0건</span></summary>
+          <summary><span class="t"><span class="phase">하이브리드</span> 결함 있는 버전이 배포돼도 서비스가 멈추지 않게</span><span class="r">자동 롤백 약 5분</span></summary>
+          <dl class="body">
+            <dt>문제</dt><dd>롤링 배포로 무중단 교체는 확인했지만, 결함 있는 버전이 배포되는 것 자체는 막을 수 없음</dd>
+            <dt>해결</dt><dd>온프렘에 Argo Rollouts 카나리 구성(redirect·management). 새 버전을 파드 50%에 먼저 배포하고 1분 워밍업 뒤 k6로 2분간 새 버전 파드에만 요청을 보내, 에러율 1%·p95 150ms를 넘으면 자동 롤백 (#191, #219)</dd>
+            <dt class="res">결과</dt><dd>결함 버전을 일부러 배포해 에러율 48% 감지, <b>약 5분 안에 자동 롤백, 서비스 중단 없음</b></dd>
+          </dl>
+        </details>
+
+        <details class="case">
+        <summary><span class="t"><span class="phase">하이브리드</span> 트래픽 급증 시 클릭 이벤트 30.8% 유실</span><span class="r">유실 69,901건 → 0건</span></summary>
         <dl class="body">
-          <dt>문제</dt><dd>운영 환경 초당 800건 급증 테스트에서 클릭 이벤트 30.8%(69,901건)가 유실. 통계가 조용히 틀어지는 문제라 지표 없이는 알기 어려움</dd>
+          <dt>문제</dt><dd>운영 환경 초당 800건 급증 테스트에서 클릭 227,105건 중 69,901건(30.8%)이 유실. 통계가 조용히 틀어지는 문제라 지표 없이는 알기 어려움</dd>
           <dt>원인</dt><dd>앱 내부 전송 큐가 가득 차 이벤트를 버리고 있었음</dd>
           <dt>해결</dt><dd>Firehose로 이벤트를 배치 전송하도록 바꾸고, 유실 건수 지표를 추가해 유실을 관측 가능하게 만듦</dd>
-          <dt class="res">결과</dt><dd>227,999건 <b>전량 적재, 유실 0건</b></dd>
+          <dt class="res">결과</dt><dd>재측정에서 보낸 227,999건 <b>전량 적재, 유실 0건</b> (재전송 중복은 event_id로 제거)</dd>
         </dl>
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">하이브리드</span>배포 직후 트래픽 급증 시 지연 집중</span><span class="r">p95 538ms → 52ms</span></summary>
+        <summary><span class="t"><span class="phase">하이브리드</span> 배포 직후 트래픽 급증 시 지연 집중</span><span class="r">p95 538ms → 52ms</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>배포 직후 초당 800건이 몰리면 p95 538ms, p99 약 1.75초, 처리하지 못한 요청 815건 발생</dd>
           <dt>원인</dt><dd>애플리케이션 워밍업이 클릭 이벤트 전송 경로를 거치지 않아, 첫 실제 요청들이 초기화 비용을 떠안음</dd>
@@ -276,7 +285,7 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">EKS</span>클릭 통계 배치 UPSERT 중 OutOfMemoryError</span><span class="r">OOM 해소 · 불량 행만 격리</span></summary>
+        <summary><span class="t"><span class="phase">EKS</span> 클릭 통계 배치 UPSERT 중 OutOfMemoryError</span><span class="r">OOM 해소 · 불량 행만 격리</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>클릭 통계 배치 UPSERT 중 OutOfMemoryError 발생. 또한 일부 불량 행 하나가 배치 전체 실패로 번짐</dd>
           <dt>원인</dt><dd>대량 데이터를 하나의 INSERT 문자열로 한 번에 생성해 메모리를 초과</dd>
@@ -290,7 +299,7 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">EKS</span>통계의 지역·기기 값이 모두 UNKNOWN으로 집계</span><span class="r">원인 규명 · 대체 산출</span></summary>
+        <summary><span class="t"><span class="phase">EKS</span> 통계의 지역·기기 값이 모두 UNKNOWN으로 집계</span><span class="r">원인 규명 · 대체 산출</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>클릭 통계의 지역·기기 값이 UNKNOWN으로 집계</dd>
           <dt>원인</dt><dd>요청 경로를 추적한 결과 CloudFront가 클라이언트 헤더를 오리진으로 전달하지 않고 있었음</dd>
@@ -299,17 +308,17 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">EKS</span>로컬에선 되던 파이프라인이 실제 클러스터에서 실패</span><span class="r">결함 5건 수정</span></summary>
+        <summary><span class="t"><span class="phase">EKS</span> 로컬에선 되던 파이프라인이 실제 클러스터에서 실패</span><span class="r">설정 결함 수정</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>로컬에서 동작하던 클릭 분석 파이프라인이 실제 EKS 클러스터에서 동작하지 않음</dd>
-          <dt>원인</dt><dd>파이프라인을 끝까지 돌려 보며 ConfigMap 하드코딩, 환경 변수 누락, IAM 권한 누락, Athena 쿼리 컨텍스트 누락 등 결함 5건 발견</dd>
-          <dt>해결</dt><dd>Kustomize overlay를 환경별로 분리하는 등 설정과 권한을 정리</dd>
+          <dt>원인</dt><dd>Athena 배치를 실제 EKS에서 끝까지 돌려 보며 IAM 권한(s3:GetBucketLocation), 환경 변수(FIREHOSE_STREAM_NAME 등), Athena 쿼리 컨텍스트 누락 발견</dd>
+          <dt>해결</dt><dd>IAM 정책·설정·쿼리를 각각 수정 (2차 저장소 #152, #157, #162)</dd>
           <dt class="res">결과</dt><dd>redirect-service → Firehose → S3 → Athena → MySQL 전 구간 운영 환경에서 동작</dd>
         </dl>
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">EKS</span>800tps 부하 테스트 지연 (팀 공동 분석)</span><span class="r">성공률 100%</span></summary>
+        <summary><span class="t"><span class="phase">EKS</span> 800tps 부하 테스트 지연 (팀 공동 분석)</span><span class="r">성공률 100%</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>k6 부하 테스트(800tps)에서 지연 발생</dd>
           <dt>원인</dt><dd>팀과 함께 RDS 버퍼 풀 → JVM 힙 자동 설정 → 콜드 스타트 CPU throttling 3단계로 원인을 좁힘</dd>
@@ -319,22 +328,23 @@ footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3
       </details>
 
       <details class="case">
-        <summary><span class="t"><span class="phase">하이브리드</span>AWS 전용 분석 경로가 온프렘에서 동작하지 않음</span><span class="r">양쪽 환경 동일 집계</span></summary>
+        <summary><span class="t"><span class="phase">하이브리드</span> AWS 전용 분석 경로가 온프렘에서 동작하지 않음</span><span class="r">양쪽 환경 동일 집계</span></summary>
         <dl class="body">
           <dt>문제</dt><dd>Firehose → S3 → Athena 분석 경로는 AWS 전용이라 온프렘 클러스터에서 사용할 수 없음</dd>
-          <dt>해결</dt><dd>수집·저장·쿼리 계층을 추상화하고 온프렘에서는 Fluent Bit + SeaweedFS + DuckDB로 대체. 매니페스트를 VM 클러스터에서 직접 검증한 뒤 Kustomize 공용 컴포넌트로 정리해 팀에 공유</dd>
+          <dt>해결</dt><dd>수집·저장·쿼리 계층을 추상화하고 온프렘에서는 Fluent Bit + SeaweedFS + DuckDB로 대체. 온프렘 dev 클러스터에 SeaweedFS·Fluent Bit 사이드카·DuckDB 배치를 배포하고, 배치 성공·실패는 Argo CD Notifications로 Slack 알림 (#33, #35, #81, #170)</dd>
           <dt class="res">결과</dt><dd>AWS와 온프렘 양쪽에서 같은 방식으로 통계 집계</dd>
         </dl>
       </details>
 
       <h4>그 외 구현 · 검증</h4>
       <ul class="compact">
-        <li><b>무중단 배포 검증</b> — 롤링 배포 중 파드 교체를 3회 측정, 3회 모두 요청 실패 0건(0/900)·클릭 유실 0건(901 → 901) 확인 후 측정 방법 문서화</li>
-        <li><b>빠른 실패</b> — 소셜 로그인 API와 Firehose 전송에 빠른 실패 적용, 응답 코드를 400에서 504로 구분. NetworkPolicy로 외부 연결을 차단해 장애를 재현하고 2초 이내 504 반환 검증</li>
+        <li><b>무중단 배포 검증</b> — 롤링 배포 중 파드 교체를 3회 측정, 3회 모두 요청 실패 0건(0/900)·보낸 클릭 901건 전량 적재 확인 후 측정 방법 문서화</li>
+        <li><b>빠른 실패</b> — 소셜 로그인 API와 Firehose 전송에 빠른 실패 적용, 응답 코드를 400/504로 구분. NetworkPolicy로 외부 연결을 차단해 장애를 재현하고 2초 이내 504 반환 검증</li>
         <li><b>통계 정확도</b> — 봇·링크 프리뷰 요청을 <code>is_bot</code>으로 걸러내고, <code>event_id</code> 기준 중복 제거로 클릭 중복 집계 방지</li>
-        <li><b>실시간 통계 API</b> — Redis INCR·HyperLogLog 키를 KST 기준·3일 TTL로 설계해 일별 변화·분류별·실시간 통계 제공</li>
-        <li><b>수집 경로 단순화</b> — Kinesis Stream에서 Firehose Direct PUT으로 전환해 구성 요소 축소</li>
-        <li><b>CI/CD</b> — GitHub Actions → ECR → Kustomize 이미지 태그 갱신 → ArgoCD 배포 (OIDC 인증, 멀티 스테이지 Dockerfile), 온프렘용 GHCR 빌드 CI</li>
+        <li><b>실시간 통계 API</b> — Redis INCR·HyperLogLog 키를 KST 기준·3일 TTL로 설계해 일별 변화·분류별·실시간 통계 제공. 순 방문자를 링크별 HyperLogLog로 남겨 팀 전체·링크 묶음 통계에서 합쳐도 같은 방문자를 한 번만 셈</li>
+          <li><b>알림 API</b> — 만료 임박(7일 이내)·방문자 급증(오늘 클릭 ≥ 최근 7일 일평균 × 3)을 저장 없이 조회 시점에 계산. 통계는 IN 쿼리 1회, 오늘 클릭은 Redis MGET 1회로 읽음</li>
+        <li><b>수집 경로 단순화</b> — Kinesis Stream에서 Firehose Direct PUT으로 전환해 구성 요소 축소 (Terraform streaming 모듈 수정 포함)</li>
+        <li><b>CI</b> — 온프렘 백엔드 이미지 GHCR 빌드·태그 자동 반영, push 전 Trivy 취약점 스캔(CRITICAL 취약점 해결), Gitleaks 시크릿 스캔, amd64·arm64 멀티 아키텍처 빌드 (#88, #94, #106, #137, #153)</li>
         <li><b>협업</b> — 팀원 PR 리뷰(Terraform·Kustomize 모듈화, HikariCP 풀 튜닝 등), 로컬 테스트용 MySQL·Redis 시드 스크립트 작성</li>
       </ul>
     </article>
